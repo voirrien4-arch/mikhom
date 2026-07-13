@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MCAMARA WIFI</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: #0d0d0d;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+  }
+
+  .logo {
+    font-size: 60px;
+    color: #d4a017;
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-size: 28px;
+    color: #fff;
+  }
+
+  h1 span {
+    color: #d4a017;
+  }
+
+  .subtitle {
+    color: #999;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 20px;
+  }
+
+  .error {
+    background: rgba(200, 40, 40, 0.15);
+    border: 1px solid #c82828;
+    color: #ff6b6b;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  /* Tableau des tarifs */
+  .tarifs {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid #d4a017;
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 22px;
+  }
+
+  .tarifs h3 {
+    color: #d4a017;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .tarifs table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .tarifs td {
+    padding: 8px 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+    color: #eee;
+  }
+
+  .tarifs tr:last-child td {
+    border-bottom: none;
+  }
+
+  .tarifs td:last-child {
+    text-align: right;
+    color: #d4a017;
+    font-weight: bold;
+  }
+
+  /* Formulaire */
+  .form-label {
+    text-align: left;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+    background: #fff;
+    color: #111;
+    font-size: 16px;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+  }
+
+  input::placeholder {
+    color: #999;
+  }
+
+  button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #d4a017, #f0c14b);
+    color: #111;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.9;
+  }
+
+  .contact {
+    margin-top: 25px;
+    color: #d4a017;
+    font-size: 14px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo">&#128246;</div>
+  <h1>MCAMARA <span>WIFI</span></h1>
+  <p class="subtitle">Entrez votre code pour vous connecter</p>
+
+  <!-- Message d'erreur Mikrotik (ne pas retirer ce bloc, il est géré par le routeur) -->
+  $(if error)
+  <div class="error">$(error)</div>
+  $(endif)
+
+  <!-- Tableau des tarifs -->
+  <div class="tarifs">
+    <h3>Nos Tarifs</h3>
+    <table>
+      <tr><td>20 minutes</td><td>2 000 FG</td></tr>
+      <tr><td>30 minutes</td><td>3 000 FG</td></tr>
+      <tr><td>1 heure</td><td>5 000 FG</td></tr>
+      <tr><td>3 heures</td><td>10 000 FG</td></tr>
+      <tr><td>1 mois</td><td>50 000 FG</td></tr>
+    </table>
+  </div>
+
+  <form name="sendin" action="$(link-login-only)" method="post">
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+
+    <p class="form-label">Code d'accès</p>
+    <input type="text" name="username" id="username" placeholder="Ex: A1B2C3" autocomplete="off" required>
+
+    <!-- Champ password caché, rempli automatiquement avec le même code -->
+    <input type="hidden" name="password" id="password" value="">
+
+    <button type="submit" onclick="document.getElementById('password').value = document.getElementById('username').value;">
+      Se connecter
+    </button>
+  </form>
+
+  <p class="contact">+224 612 90 93 56</p>
+</div>
+
+</body>
+</html>
